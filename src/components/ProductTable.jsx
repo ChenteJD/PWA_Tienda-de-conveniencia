@@ -16,18 +16,24 @@ function ProductTable({ products, onEdit, onDelete }) {
           </tr>
         </thead>
         <tbody>
-          {products.map((p) => (
-            <tr key={p._id || p.barcode}>
-              <td>{p.barcode}</td>
-              <td>{p.description}</td>
-              <td>{p.brand}</td>
-              <td>${p.price}</td>
-              <td>{p.stock}</td>
-              <td>{p.expiredDay ? new Date(p.expiredDay).toLocaleDateString() : 'N/A'}</td>
-              <td><button className="btn btn-warning btn-sm" onClick={() => onEdit(p)}>Editar</button></td>
-              <td><button className="btn btn-danger btn-sm" onClick={() => onDelete(p.barcode)}>Eliminar</button></td>
+          {Array.isArray(products) && products.length > 0 ? (
+            products.map((p) => (
+              <tr key={p._id || p.id || p.barcode}>
+                <td>{p.barcode}</td>
+                <td>{p.description}</td>
+                <td>{p.brand}</td>
+                <td>${p.price}</td>
+                <td>{p.stock}</td>
+                <td>{p.expiredDay ? new Date(p.expiredDay).toLocaleDateString() : 'N/A'}</td>
+                <td><button className="btn btn-warning btn-sm" onClick={() => onEdit(p)}>Editar</button></td>
+                <td><button className="btn btn-danger btn-sm" onClick={() => onDelete(p.barcode)}>Eliminar</button></td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="8" className="text-center">No hay productos disponibles</td>
             </tr>
-          ))}
+          )}
         </tbody>
       </table>
     </div>

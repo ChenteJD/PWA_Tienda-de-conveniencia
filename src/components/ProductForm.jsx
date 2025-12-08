@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import ProductServices from '../services/ProductServices';
+import ProductServices from '../services/ProductServicesLocalStorage';
 
 function ProductForm({ productToEdit, onSave, onCancel }) {
   const [form, setForm] = useState({
@@ -41,7 +41,13 @@ function ProductForm({ productToEdit, onSave, onCancel }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (productToEdit) {
-      await ProductServices.update(productToEdit.barcode, form);
+      const barcode = productToEdit.barcode;
+      if (barcode) {
+        await ProductServices.update(barcode, form);
+      } else {
+        alert("Error: No se pudo identificar el producto (falta código de barras).");
+        return;
+      }
     } else {
       await ProductServices.create(form);
     }

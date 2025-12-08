@@ -4,7 +4,7 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import ProductForm from './components/ProductForm.jsx';
 import ProductTable from './components/ProductTable.jsx';
 import NavBar from './components/NavBar.jsx';
-import ProductServices from './services/ProductServices';
+import ProductServices from './services/ProductServicesLocalStorage';
 //import './App.css'; 
 
 function App() {
@@ -29,9 +29,9 @@ function App() {
     setProductToEdit(product);
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (barcode) => {
     if (window.confirm("¿Estás seguro de eliminar este producto?")) {
-      await ProductServices.delete(id);
+      await ProductServices.delete(barcode);
       loadProducts();
     }
   };

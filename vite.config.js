@@ -18,7 +18,7 @@ export default defineConfig({
         icons: [
           {
             src: 'grocery.png',
-            sizes: '192x192',
+            sizes: '512x512',
             type: 'image/png'
           },
           {
@@ -30,6 +30,21 @@ export default defineConfig({
             src: 'grocery.png',
             sizes: '512x512',
             type: 'image/png'
+          }
+        ],
+        screenshots: [
+          {
+            src: 'grocery.png',
+            sizes: '512x512',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Escritorio'
+          },
+          {
+            src: 'grocery.png',
+            sizes: '512x512',
+            type: 'image/png',
+            label: 'Móvil'
           }
         ]
       }

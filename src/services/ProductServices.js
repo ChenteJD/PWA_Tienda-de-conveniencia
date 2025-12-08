@@ -3,8 +3,6 @@ const URL_BASE_API = "http://localhost:3000/api/products";
 
 const ProductServices = {
   
-
-  
   getAll: async () => {
     try {
       console.log("Calling getAll...");
@@ -34,7 +32,7 @@ const ProductServices = {
   update: async (barcode, product) => {
     try {
       console.log("Calling update for barcode:", barcode, "with data:", product);
-      const response = await axios.put(URL_BASE_API + "/updateOne/" + barcode, product);
+      const response = await axios.put(URL_BASE_API + "/updateOne/" + encodeURIComponent(barcode), product);
       console.log("update response:", response.data);
       return response.data;
     } catch (error) {
@@ -47,7 +45,7 @@ const ProductServices = {
   delete: async (barcode) => {
     try {
       console.log("Calling delete for barcode:", barcode);
-      const response = await axios.delete(URL_BASE_API + "/deleteOne/" + barcode);
+      const response = await axios.delete(URL_BASE_API + "/deleteOne/" + encodeURIComponent(barcode));
       console.log("delete response:", response.data);
       return response.data;
     } catch (error) {
