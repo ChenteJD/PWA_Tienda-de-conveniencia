@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'products_data';
+const STORAGE_KEY = 'products_data'; //nombre de la libreta
 
 const ProductServicesLocalStorage = {
   
@@ -22,7 +22,7 @@ const ProductServicesLocalStorage = {
       const storedData = localStorage.getItem(STORAGE_KEY);
       const products = storedData ? JSON.parse(storedData) : [];
       
-      // Valida si ya existe el productoo76
+      // Valida si ya existe el producto y manda error po si acaso
       const exists = products.some(p => p.barcode === product.barcode);
       if (exists) {
         throw new Error("El producto con este código de barras ya existe.");
@@ -46,11 +46,10 @@ const ProductServicesLocalStorage = {
       const storedData = localStorage.getItem(STORAGE_KEY);
       let products = storedData ? JSON.parse(storedData) : [];
 
-      const index = products.findIndex(p => p.barcode === barcode);
+      const index = products.findIndex(p => p.barcode === barcode);//busca el producto
       
       if (index !== -1) {
-        // Actualizar el producto manteniendo el barcode original 
-        // o permitiendo cambiarlo si la lógica lo requiere 
+        // Actualizar el producto manteniendo el barcode si qes que no existe
         products[index] = { ...products[index], ...product };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
         
